@@ -1,0 +1,51 @@
+# Anthropic 教你评测新模型（六团队评测实战中文图解版）
+
+> Anthropic 官方文章《How to evaluate new models: four best practices from six teams》（Sara Mote, 2026-12-17）的零基础中文图解教程。四大实践 + 官方 checklist 重组为 14 节课，48 张术语白话卡，82 道自测题，单文件 HTML，双端适配，离线可用。
+
+- **在线阅读**: https://laowang-ai-xbb.github.io/anthropic-evals6-illustrated-zh/
+- **原作**: https://claude.com/resources/articles/how-teams-evaluate-new-models
+- **作者**: 老王AI瞎bb (https://github.com/laowang-ai-xbb)
+- **协议**: MIT（原文内容版权归 Anthropic，本仓库为署名改写的学习资料）
+- **语言**: 简体中文
+- **难度**: 零基础，不要求编程经验
+
+## 课程结构
+
+### 起步 · 为什么要换尺子
+- c0 评测新模型，先懂这件事（公开跑分 vs 自己出考卷）
+- c1 公开跑分为什么失灵（89.9% vs 93%、基础设施噪声、跑分饱和）
+
+### 实践一 · 从真实工作出题
+- c2 Rogo：拿分析师的标准考（BigFinance Bench：928 任务、15,656 条评分标准）
+- c3 Walleye：在真战场考试（真实代码、真实市场数据）
+
+### 实践二 · 扫遍每个档位
+- c4 Optiver：一场 88 题的考试（每档 5 次，medium 75.7% 追平 extra-high 75.0% 省 53% token）
+- c5 Optiver：智能体编码实战场（少 31% 轮次、21% token）
+- c6 Deloitte：找最低能扛的档（代码审查 72% vs 56%、业务分析三问）
+- c7 Factory：换出新的默认档（medium 追平 high、省 20-25% token）
+
+### 实践三 · 评分不止过/挂
+- c8 Box：重复运行见真章（一致性、陷阱项、三分之一 token）
+- c9 Deloitte：漏报误报一起数
+
+### 实践四 · 检查评测本身
+- c10 Optiver：一个纳秒级的陷阱（96.3% vs 93.2%、8 个模型第一）
+- c11 Rogo：让考卷保持锋利（任务退役、评测当产品）
+
+### 收尾 · 拿去就用
+- c12 官方四条 checklist
+- c13 六团队方法拼图
+
+## 术语速查
+
+评测 / 公开跑分 / 跑分饱和 / 基础设施噪声 / Effort 档位 / 推理预算 / Token / 智能体轮次 / 评分量规 / 加权评分 / 陷阱项 / 开放书评测 / 通过率 / 延迟 / 成本 / 一致性 / 方差 / 漏报 / 误报 / 默认档位 / 纳秒时间戳 / 浮点数 / 舍入误差 / 评测饱和 / 任务退役 / Harness / BigFinance Bench …… 共 48 条，见教程内术语速查表。
+
+## 引用的关键事实（均出自官方文章）
+
+- Optiver 88 题考试成绩表（2026-09）：Opus 5.5 low/medium/high/extra-high = 74.3/75.7/75.9/76.8，Opus 5 = 68.4/72.0/73.4/75.0
+- Rogo BigFinance Bench：928 个开放式任务、15,656 条评分标准、52 名金融从业者撰写、12 名资深评审复核、每任务平均 17 条加权标准
+- Deloitte 代码审查：Opus 5.5 最低档抓到 72% 已知 bug，Opus 5 high 档 56%
+- Factory：Opus 5.5 medium 追平 Opus 5 high，输出 token 少 20-25%，成为其首个 medium 默认档的 Anthropic 模型
+- Box：Opus 5.5 用 Opus 5 三分之一的 token 达到同等质量
+- Optiver 市场数据评测：Opus 5.5 得 96.3% vs Opus 5 的 93.2%，输出 token 少 39%，8 个模型中第一
